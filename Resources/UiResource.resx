@@ -3002,4 +3002,100 @@ Se não pediste este código, ignora esta mensagem.</value>
     <value>Ligar conta Google</value>
     <comment>Ligar conta Google</comment>
   </data>
+  <data name="Text31EAD7033ED456E12A7F6A9CB7D5EAB4B4300FA31CFC628A0E05DA53893D617A" xml:space="preserve">
+    <value>Política de privacidade</value>
+    <comment>Política de privacidade</comment>
+  </data>
+  <data name="Text31EF42587AAB285EC7FEA678D0E706D5732A512698C4173F4ED09C28F0B4D373" xml:space="preserve">
+    <value>Informações sobre os dados utilizados neste site e na ligação ao Google Drive.</value>
+    <comment>Informações sobre os dados utilizados neste site e na ligação ao Google Drive.</comment>
+  </data>
+  <data name="Text3AB2A446949F9C9811F04E9F8EB95FFC44C9D51B116572213EDCC78487580BEE" xml:space="preserve">
+    <value>Finalidade e contacto</value>
+    <comment>Finalidade e contacto</comment>
+  </data>
+  <data name="TextC2D787D3BDB20F8FB57D51E5FCC44E4A1F2D6F8A2B067D327F42899E9A69B9C8" xml:space="preserve">
+    <value>O site Casamento Tatiana &amp; Diogo é gerido por Tatiana e Diogo para organizar o casamento, comunicar informações aos convidados, gerir confirmações de presença e receber fotografias do evento.</value>
+    <comment>O site Casamento Tatiana &amp; Diogo é gerido por Tatiana e Diogo para organizar o casamento, comunicar informações aos convidados, gerir confirmações de presença e receber fotografias do evento.</comment>
+  </data>
+  <data name="Text63EAC4975EABD50415EAD2D8822329EBEE9752C9BC94F7EBD4A34C93A71503C7" xml:space="preserve">
+    <value>Para esclarecer dúvidas ou pedir informação, correção ou eliminação de dados, contacta:</value>
+    <comment>Para esclarecer dúvidas ou pedir informação, correção ou eliminação de dados, contacta:</comment>
+  </data>
+  <data name="Text8C1CD2C89667BDD4AAB689D611B9548B4A1CB2A1948EE7EF6CBE2C94A987FA0D" xml:space="preserve">
+    <value>Dados dos convidados</value>
+    <comment>Dados dos convidados</comment>
+  </data>
+  <data name="TextB5497CB51B4784386E8990D80622B8532347DAB6414B3AE7D3CD3D8DCFE3E01C" xml:space="preserve">
+    <value>O site pode guardar nomes, contactos usados para verificar o acesso aos convites, respostas de presença, acompanhantes, restrições alimentares, pedidos de música e mensagens fornecidas nos formulários. No envio de fotografias, guarda também o nome indicado, notas e informações do ficheiro, como nome, formato, tamanho e data de envio.</value>
+    <comment>O site pode guardar nomes, contactos usados para verificar o acesso aos convites, respostas de presença, acompanhantes, restrições alimentares, pedidos de música e mensagens fornecidas nos formulários. No envio de fotografias, guarda também o nome indicado, notas e informações do ficheiro, como nome, formato, tamanho e data de envio.</comment>
+  </data>
+  <data name="Text8A5A6FCF793D42B4634A13571197690E958704620360CD02495C12EBA8145B90" xml:space="preserve">
+    <value>São igualmente registados dados técnicos necessários à segurança e ao funcionamento do serviço, incluindo endereços IP e, nas confirmações de presença, informações do navegador.</value>
+    <comment>São igualmente registados dados técnicos necessários à segurança e ao funcionamento do serviço, incluindo endereços IP e, nas confirmações de presença, informações do navegador.</comment>
+  </data>
+  <data name="Text14C4DFA0C9D8EE330D9888F4BC31EA29A1188D4A1651492C7DF99A37EE9B0119" xml:space="preserve">
+    <value>Ligação ao Google Drive</value>
+    <comment>Ligação ao Google Drive</comment>
+  </data>
+  <data name="Text06AC169B23012DCA12F6B40A1AAB8A6480DC3F4FD374F54D11A2B31466C2F1D8" xml:space="preserve">
+    <value>Apenas um administrador autoriza a ligação da sua conta Google. Os convidados enviam fotografias pelo site sem iniciar sessão no Google. A aplicação solicita a permissão drive.file para criar ou utilizar a pasta de fotografias e gerir os ficheiros usados pela aplicação; esta permissão não dá acesso geral aos restantes ficheiros do Drive.</value>
+    <comment>Apenas um administrador autoriza a ligação da sua conta Google. Os convidados enviam fotografias pelo site sem iniciar sessão no Google. A aplicação solicita a permissão drive.file para criar ou utilizar a pasta de fotografias e gerir os ficheiros usados pela aplicação; esta permissão não dá acesso geral aos restantes ficheiros do Drive.</comment>
+  </data>
+  <data name="Text83D5436179664522890E4D72AE90A27B98E205A03D24C817D574AF98A821905F" xml:space="preserve">
+    <value>A aplicação utiliza os dados da integração Google exclusivamente para preparar a pasta, enviar fotografias e consultar os identificadores e metadados necessários para apresentar e acompanhar os envios. As fotografias são guardadas na conta Google autorizada, e a base de dados do site guarda os seus identificadores e ligações, juntamente com os dados do envio.</value>
+    <comment>A aplicação utiliza os dados da integração Google exclusivamente para preparar a pasta, enviar fotografias e consultar os identificadores e metadados necessários para apresentar e acompanhar os envios. As fotografias são guardadas na conta Google autorizada, e a base de dados do site guarda os seus identificadores e ligações, juntamente com os dados do envio.</comment>
+  </data>
+  <data name="TextD91502BB98557538B297E104171C24CB042FBB71A7FA9F6311D0FB02FDE9375D" xml:space="preserve">
+    <value>Os dados obtidos através da integração Google não são vendidos, utilizados para publicidade ou usados pela aplicação para desenvolver ou treinar modelos de inteligência artificial.</value>
+    <comment>Os dados obtidos através da integração Google não são vendidos, utilizados para publicidade ou usados pela aplicação para desenvolver ou treinar modelos de inteligência artificial.</comment>
+  </data>
+  <data name="Text5D2A84994DBBBE1A7FE28DFDCA375B71F2BC9E78EBF60CABF03A43E517A18030" xml:space="preserve">
+    <value>A integração está sujeita às regras dos serviços Google:</value>
+    <comment>A integração está sujeita às regras dos serviços Google:</comment>
+  </data>
+  <data name="Text7E6575120F40778E4990A5484D8FCD0546480EA028BF2E94F001516B3AD1C4A9" xml:space="preserve">
+    <value>Política de Dados do Utilizador dos Serviços API da Google</value>
+    <comment>Política de Dados do Utilizador dos Serviços API da Google</comment>
+  </data>
+  <data name="TextC7D5134499B3A0646878BF64B0DC0FF1F662BE03EDB2FD2DE1989643310148A8" xml:space="preserve">
+    <value>Armazenamento, acesso e serviços externos</value>
+    <comment>Armazenamento, acesso e serviços externos</comment>
+  </data>
+  <data name="TextB7F70BBB99FECF6FA1BFE57353BE3C0894D74BCC21156F7BC15511308EA45272" xml:space="preserve">
+    <value>Os organizadores acedem aos dados através de uma área de administração com autenticação. Os tokens que permitem o acesso ao Google Drive ficam cifrados no servidor e não são enviados aos convidados. As comunicações da aplicação publicada usam HTTPS.</value>
+    <comment>Os organizadores acedem aos dados através de uma área de administração com autenticação. Os tokens que permitem o acesso ao Google Drive ficam cifrados no servidor e não são enviados aos convidados. As comunicações da aplicação publicada usam HTTPS.</comment>
+  </data>
+  <data name="TextA0B14D795A272E1538619B27948E923D203B8C9DD8C239D7F1D394FC93CA04BE" xml:space="preserve">
+    <value>O funcionamento do site envolve os serviços de alojamento Vercel, o fornecedor da base de dados, os serviços de email de verificação e o Google Drive. Estes serviços recebem os dados necessários às respetivas funções. As fotografias enviadas atravessam o servidor da aplicação antes de serem guardadas no Google Drive.</value>
+    <comment>O funcionamento do site envolve os serviços de alojamento Vercel, o fornecedor da base de dados, os serviços de email de verificação e o Google Drive. Estes serviços recebem os dados necessários às respetivas funções. As fotografias enviadas atravessam o servidor da aplicação antes de serem guardadas no Google Drive.</comment>
+  </data>
+  <data name="TextABE9AE6C51418A3CC732E213183FDD3F6F33AB2D49C8DC839F14D9F40137322D" xml:space="preserve">
+    <value>Quando o leitor Spotify está ativo, ou quando o navegador carrega recursos de fornecedores externos, esses fornecedores podem receber dados técnicos da ligação e aplicar as suas próprias políticas de privacidade.</value>
+    <comment>Quando o leitor Spotify está ativo, ou quando o navegador carrega recursos de fornecedores externos, esses fornecedores podem receber dados técnicos da ligação e aplicar as suas próprias políticas de privacidade.</comment>
+  </data>
+  <data name="TextB721957905162C81834FC027DDC67618E13D64E6D0E52471F9CBDC25DB62234D" xml:space="preserve">
+    <value>Cookies e armazenamento no navegador</value>
+    <comment>Cookies e armazenamento no navegador</comment>
+  </data>
+  <data name="Text3C6AF2448D3D7E971FB589088101CC209D17662A1BDACC7DF6EC0689A22F9C29" xml:space="preserve">
+    <value>O site utiliza cookies para autenticação, proteção dos formulários, escolha do idioma, verificação do acesso aos convites e ligação administrativa ao Google. Durante a alteração de idioma, pode guardar temporariamente no navegador um rascunho do formulário RSVP para recuperar os campos preenchidos. As preferências do leitor de música também podem ser guardadas no navegador.</value>
+    <comment>O site utiliza cookies para autenticação, proteção dos formulários, escolha do idioma, verificação do acesso aos convites e ligação administrativa ao Google. Durante a alteração de idioma, pode guardar temporariamente no navegador um rascunho do formulário RSVP para recuperar os campos preenchidos. As preferências do leitor de música também podem ser guardadas no navegador.</comment>
+  </data>
+  <data name="Text8F3BC211ABD7BAD714B8A4D8E3CA348CE9E0CA3CF19814B0B42B132DB08AF198" xml:space="preserve">
+    <value>Conservação e eliminação</value>
+    <comment>Conservação e eliminação</comment>
+  </data>
+  <data name="TextB21C98BCB63B62962B6E000E63C46FE524DD04DCD54FDCDB888FD4C66B687DB4" xml:space="preserve">
+    <value>As respostas de presença e os registos das fotografias não têm atualmente um prazo de eliminação automática no site. Para pedir a sua consulta, correção ou eliminação, utiliza o contacto indicado nesta página. As fotografias mantêm-se no Google Drive até serem eliminadas nessa conta; remover um registo no site não elimina automaticamente o respetivo ficheiro no Drive.</value>
+    <comment>As respostas de presença e os registos das fotografias não têm atualmente um prazo de eliminação automática no site. Para pedir a sua consulta, correção ou eliminação, utiliza o contacto indicado nesta página. As fotografias mantêm-se no Google Drive até serem eliminadas nessa conta; remover um registo no site não elimina automaticamente o respetivo ficheiro no Drive.</comment>
+  </data>
+  <data name="TextCF2551839945271A660E486C77187BBEC1B4CB81E7F49702921B4D364DB234EC" xml:space="preserve">
+    <value>O administrador pode desligar a conta Google nas definições da galeria, retirando as credenciais guardadas da aplicação e impedindo novos acessos por essa ligação. Esta ação não elimina as fotografias já enviadas. O consentimento também pode ser retirado diretamente nas ligações a aplicações da conta Google.</value>
+    <comment>O administrador pode desligar a conta Google nas definições da galeria, retirando as credenciais guardadas da aplicação e impedindo novos acessos por essa ligação. Esta ação não elimina as fotografias já enviadas. O consentimento também pode ser retirado diretamente nas ligações a aplicações da conta Google.</comment>
+  </data>
+  <data name="TextCF1035211BB212B369D479F75B1D8F1158A1BDC2BDBD175EC723D4FBB8F24AB5" xml:space="preserve">
+    <value>Gerir ligações a aplicações na conta Google</value>
+    <comment>Gerir ligações a aplicações na conta Google</comment>
+  </data>
 </root>

@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = T("Política de privacidade");
+}
+
+<article class="container narrow py-5 privacy-page" aria-labelledby="privacy-title">
+    <header class="mb-4">
+        <p class="text-muted mb-2">@T("Casamento Tatiana & Diogo")</p>
+        <h1 id="privacy-title">@T("Política de privacidade")</h1>
+        <p class="text-muted">@T("Informações sobre os dados utilizados neste site e na ligação ao Google Drive.")</p>
+    </header>
+
+    <div class="elegant-card p-4 p-md-5">
+        <section aria-labelledby="privacy-purpose">
+            <h2 id="privacy-purpose" class="h4">@T("Finalidade e contacto")</h2>
+            <p>@T("O site Casamento Tatiana & Diogo é gerido por Tatiana e Diogo para organizar o casamento, comunicar informações aos convidados, gerir confirmações de presença e receber fotografias do evento.")</p>
+            <p>@T("Para esclarecer dúvidas ou pedir informação, correção ou eliminação de dados, contacta:") <a href="mailto:diogotita.casamento@gmail.com">diogotita.casamento@gmail.com</a>.</p>
+        </section>
+
+        <section aria-labelledby="privacy-guests">
+            <h2 id="privacy-guests" class="h4">@T("Dados dos convidados")</h2>
+            <p>@T("O site pode guardar nomes, contactos usados para verificar o acesso aos convites, respostas de presença, acompanhantes, restrições alimentares, pedidos de música e mensagens fornecidas nos formulários. No envio de fotografias, guarda também o nome indicado, notas e informações do ficheiro, como nome, formato, tamanho e data de envio.")</p>
+            <p>@T("São igualmente registados dados técnicos necessários à segurança e ao funcionamento do serviço, incluindo endereços IP e, nas confirmações de presença, informações do navegador.")</p>
+        </section>
+
+        <section aria-labelledby="privacy-google">
+            <h2 id="privacy-google" class="h4">@T("Ligação ao Google Drive")</h2>
+            <p>@T("Apenas um administrador autoriza a ligação da sua conta Google. Os convidados enviam fotografias pelo site sem iniciar sessão no Google. A aplicação solicita a permissão drive.file para criar ou utilizar a pasta de fotografias e gerir os ficheiros usados pela aplicação; esta permissão não dá acesso geral aos restantes ficheiros do Drive.")</p>
+            <p>@T("A aplicação utiliza os dados da integração Google exclusivamente para preparar a pasta, enviar fotografias e consultar os identificadores e metadados necessários para apresentar e acompanhar os envios. As fotografias são guardadas na conta Google autorizada, e a base de dados do site guarda os seus identificadores e ligações, juntamente com os dados do envio.")</p>
+            <p>@T("Os dados obtidos através da integração Google não são vendidos, utilizados para publicidade ou usados pela aplicação para desenvolver ou treinar modelos de inteligência artificial.")</p>
+            <p>@T("A integração está sujeita às regras dos serviços Google:") <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">@T("Política de Dados do Utilizador dos Serviços API da Google")</a>.</p>
+        </section>
+
+        <section aria-labelledby="privacy-storage">
+            <h2 id="privacy-storage" class="h4">@T("Armazenamento, acesso e serviços externos")</h2>
+            <p>@T("Os organizadores acedem aos dados através de uma área de administração com autenticação. Os tokens que permitem o acesso ao Google Drive ficam cifrados no servidor e não são enviados aos convidados. As comunicações da aplicação publicada usam HTTPS.")</p>
+            <p>@T("O funcionamento do site envolve os serviços de alojamento Vercel, o fornecedor da base de dados, os serviços de email de verificação e o Google Drive. Estes serviços recebem os dados necessários às respetivas funções. As fotografias enviadas atravessam o servidor da aplicação antes de serem guardadas no Google Drive.")</p>
+            <p>@T("Quando o leitor Spotify está ativo, ou quando o navegador carrega recursos de fornecedores externos, esses fornecedores podem receber dados técnicos da ligação e aplicar as suas próprias políticas de privacidade.")</p>
+        </section>
+
+        <section aria-labelledby="privacy-cookies">
+            <h2 id="privacy-cookies" class="h4">@T("Cookies e armazenamento no navegador")</h2>
+            <p>@T("O site utiliza cookies para autenticação, proteção dos formulários, escolha do idioma, verificação do acesso aos convites e ligação administrativa ao Google. Durante a alteração de idioma, pode guardar temporariamente no navegador um rascunho do formulário RSVP para recuperar os campos preenchidos. As preferências do leitor de música também podem ser guardadas no navegador.")</p>
+        </section>
+
+        <section aria-labelledby="privacy-retention">
+            <h2 id="privacy-retention" class="h4">@T("Conservação e eliminação")</h2>
+            <p>@T("As respostas de presença e os registos das fotografias não têm atualmente um prazo de eliminação automática no site. Para pedir a sua consulta, correção ou eliminação, utiliza o contacto indicado nesta página. As fotografias mantêm-se no Google Drive até serem eliminadas nessa conta; remover um registo no site não elimina automaticamente o respetivo ficheiro no Drive.")</p>
+            <p>@T("O administrador pode desligar a conta Google nas definições da galeria, retirando as credenciais guardadas da aplicação e impedindo novos acessos por essa ligação. Esta ação não elimina as fotografias já enviadas. O consentimento também pode ser retirado diretamente nas ligações a aplicações da conta Google.")</p>
+            <p><a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">@T("Gerir ligações a aplicações na conta Google")</a></p>
+        </section>
+    </div>
+</article>

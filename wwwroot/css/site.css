@@ -131,6 +131,14 @@ body > footer {
 .site-footer__admin:hover { color: var(--accent-ink); background: var(--surface); border-color: rgba(var(--accent-rgb), .4); }
 .site-footer__admin:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 4px; }
 
+.site-footer__legal { margin-top: .75rem; text-align: center; font-size: .75rem; }
+.site-footer__legal a { display: inline-flex; align-items: center; min-height: 32px; color: var(--accent-ink); text-underline-offset: .2em; }
+.site-footer__legal a:hover { color: var(--ink); }
+.site-footer__legal a:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 4px; border-radius: .2rem; }
+.privacy-page section + section { margin-top: 2rem; }
+.privacy-page section p:last-child { margin-bottom: 0; }
+.privacy-page .elegant-card { line-height: 1.75; overflow-wrap: anywhere; }
+
 @media (max-width: 767.98px) {
     .site-footer { padding-block: 1.25rem 1.5rem; }
     .site-footer__divider { max-width: 15rem; margin-bottom: .85rem; }

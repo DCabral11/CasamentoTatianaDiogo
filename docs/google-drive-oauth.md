@@ -21,6 +21,23 @@ Se o consentimento estiver em **Testing/Teste**, adiciona o teu Gmail aos utiliz
 
 Fontes: [OAuth Web Server](https://developers.google.com/identity/protocols/oauth2/web-server), [âmbitos do Drive](https://developers.google.com/workspace/drive/api/guides/api-specific-auth), [expiração dos refresh tokens](https://developers.google.com/identity/protocols/oauth2#expiration).
 
+### Desbloquear o botão Publicar app
+
+Se o botão estiver desativado e pedir dados de Branding, abre **Google Auth Platform → Branding** e preenche:
+
+| Campo | Valor para este site |
+| --- | --- |
+| Nome da aplicação | `Casamento Tatiana & Diogo` |
+| Email de suporte | `diogotita.casamento@gmail.com` |
+| Página inicial | `https://casamentotatianadiogo.vercel.app/` |
+| Política de privacidade | `https://casamentotatianadiogo.vercel.app/privacidade` |
+
+Antes de indicar o endereço da política, revê o texto em `Views/Home/Privacy.cshtml`, publica esta versão do site e confirma que `/privacidade` abre sem login. A página descreve o tratamento implementado no projeto, incluindo a ausência de eliminação automática dos registos; os organizadores devem confirmar que o conteúdo corresponde às suas práticas. O contacto de suporte deve ser selecionável na tua conta Google; se usares outro, atualiza também a página.
+
+Guarda Branding e volta a **Audience/Público → Publish app/Publicar app**. Segue os requisitos de verificação que a Google apresentar, incluindo verificação do domínio quando exigida. A página de privacidade está ligada no rodapé e tem um endereço diferente da página inicial, no mesmo domínio, conforme a [orientação Google](https://support.google.com/cloud/answer/13806988). Criar a página não garante a aprovação pela Google.
+
+Depois de publicar o consentimento OAuth, volta às definições da galeria e autoriza novamente a conta para obter uma autorização fora do modo de teste.
+
 ## 2. Configurar o Vercel
 
 Em **Project → Settings → Environment Variables**, configura para Production:

@@ -126,6 +126,9 @@
                         </a>
                     }
                 </div>
+                <div class="site-footer__legal">
+                    <a asp-controller="Home" asp-action="Privacy" target="_top" aria-current="@(currentController == "Home" && Equals(ViewContext.RouteData.Values["action"], "Privacy") ? "page" : null)">@T("Política de privacidade")</a>
+                </div>
             </div>
         </footer> 
 

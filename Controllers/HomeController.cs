@@ -13,6 +13,9 @@ namespace CasamentoTatianaDiogo.Controllers
     {
         public async Task<IActionResult> Index() => View(new HomeViewModel(await settings.GetPresentationAsync(), photos.GetPhotos()));
 
+        [HttpGet("/privacidade")]
+        public IActionResult Privacy() => View();
+
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {

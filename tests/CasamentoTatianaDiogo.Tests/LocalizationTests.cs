@@ -15,6 +15,31 @@ namespace CasamentoTatianaDiogo.Tests;
 public class LocalizationTests
 {
     [Theory]
+    [InlineData("pt", "Política de privacidade")]
+    [InlineData("en", "Privacy policy")]
+    [InlineData("fr", "Politique de confidentialité")]
+    public async Task PrivacyPolicyIsPublicLocalizedAndRenderedDirectlyWithoutTheMusicFrame(string language, string title)
+    {
+        using var app = new HttpTests.TestApplication();
+        using var client = app.Client();
+        using (var scope = app.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            (await db.WeddingSettings.SingleAsync()).SpotifyTrackUrl = "https://open.spotify.com/track/0000000000000000000000";
+            await db.SaveChangesAsync();
+        }
+        client.DefaultRequestHeaders.Add("Sec-Fetch-Dest", "document");
+        var response = await client.GetAsync("/privacidade?culture=" + language);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var html = WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync());
+        Assert.Contains("<h1 id=\"privacy-title\">" + title + "</h1>", html);
+        Assert.Contains("drive.file", html);
+        Assert.Contains("mailto:diogotita.casamento@gmail.com", html);
+        Assert.DoesNotContain("<iframe", html);
+        Assert.Contains("href=\"/privacidade\"", await client.GetStringAsync("/?sitePage=1"));
+    }
+
+    [Theory]
     [InlineData("pt", "pt-PT", "Confirmar Presença", "Pesquisar")]
     [InlineData("en", "en-GB", "RSVP", "Search")]
     [InlineData("fr", "fr-FR", "Confirmer sa présence", "Rechercher")]
