@@ -3,6 +3,8 @@ using CasamentoTatianaDiogo.Models;
 using CasamentoTatianaDiogo.Services;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations.Operations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
@@ -39,8 +41,27 @@ public class DeploymentTests
         Assert.Equal("timestamp without time zone", db.Model.FindEntityType(typeof(WeddingSettings))!.FindProperty("WeddingDateTime")!.GetColumnType());
         Assert.Equal("timestamp with time zone", db.Model.FindEntityType(typeof(PhotoUpload))!.FindProperty("UploadedAt")!.GetColumnType());
         Assert.Contains(db.Database.GetMigrations(), migration => migration.EndsWith("_AddRsvpContactVerification"));
-        Assert.Contains("CREATE UNIQUE INDEX \"IX_RsvpInvitationContacts_Channel_NormalizedContact\"", script);
+        Assert.Contains("CREATE INDEX \"IX_RsvpInvitationContacts_Channel_NormalizedContact\"", script);
+        Assert.DoesNotContain("CREATE UNIQUE INDEX \"IX_RsvpInvitationContacts_Channel_NormalizedContact\"", script);
         Assert.False(db.Database.HasPendingModelChanges());
+    }
+
+    [Fact]
+    public void SharedRsvpEmailMigrationRemovesUniquenessWithoutChangingAnswersOrCustomPageSettings()
+    {
+        var migration = new Migrations.PostgreSql.AllowSharedRsvpEmail();
+        var index = Assert.Single(migration.UpOperations.OfType<CreateIndexOperation>());
+        Assert.Equal("RsvpInvitationContacts", index.Table);
+        Assert.Equal(new[] { "Channel", "NormalizedContact" }, index.Columns);
+        Assert.False(index.IsUnique);
+        Assert.Single(migration.UpOperations.OfType<DropIndexOperation>());
+        Assert.DoesNotContain(migration.UpOperations, operation => operation is DeleteDataOperation or UpdateDataOperation or DropTableOperation or DropColumnOperation);
+        using var db = new PostgreSqlDesignTimeFactory().CreateDbContext([]);
+        var script = db.GetService<Microsoft.EntityFrameworkCore.Migrations.IMigrator>()
+            .GenerateScript("20261116163513_AddWeddingEndTime", "20261225012725_AllowSharedRsvpEmail");
+        Assert.Contains("DROP INDEX \"IX_RsvpInvitationContacts_Channel_NormalizedContact\"", script);
+        Assert.Contains("CREATE INDEX \"IX_RsvpInvitationContacts_Channel_NormalizedContact\"", script);
+        Assert.DoesNotContain("UPDATE \"FaqPageSettings\"", script);
     }
 
     [Theory]

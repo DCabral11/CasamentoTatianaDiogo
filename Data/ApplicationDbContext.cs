@@ -111,7 +111,7 @@ namespace CasamentoTatianaDiogo.Data
             builder.Entity<PendingPhotoUpload>().HasOne(x => x.PhotoUpload).WithMany().HasForeignKey(x => x.PhotoUploadId).OnDelete(DeleteBehavior.Cascade);
 
             builder.Entity<RsvpInvitationContact>().HasKey(x => x.FamilyId);
-            builder.Entity<RsvpInvitationContact>().HasIndex(x => new { x.Channel, x.NormalizedContact }).IsUnique();
+            builder.Entity<RsvpInvitationContact>().HasIndex(x => new { x.Channel, x.NormalizedContact });
             builder.Entity<RsvpInvitationContact>().HasOne<Family>().WithMany().HasForeignKey(x => x.FamilyId).OnDelete(DeleteBehavior.Cascade);
             builder.Entity<RsvpVerificationChallenge>().HasOne<Guest>().WithMany().HasForeignKey(x => x.GuestId).OnDelete(DeleteBehavior.Cascade);
             builder.Entity<RsvpVerificationChallenge>().HasIndex(x => x.CreatedAt);

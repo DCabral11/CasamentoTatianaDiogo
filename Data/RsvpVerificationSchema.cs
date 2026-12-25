@@ -17,8 +17,13 @@ internal static class RsvpVerificationSchema
                 [ConfirmedAt] datetime2 NOT NULL,
                 CONSTRAINT [FK_RsvpInvitationContacts_Families_FamilyId] FOREIGN KEY ([FamilyId]) REFERENCES [Families] ([Id]) ON DELETE CASCADE
             );
-            CREATE UNIQUE INDEX [IX_RsvpInvitationContacts_Channel_NormalizedContact] ON [RsvpInvitationContacts] ([Channel], [NormalizedContact]);
         END
+        IF EXISTS (SELECT 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'[RsvpInvitationContacts]')
+            AND name = N'IX_RsvpInvitationContacts_Channel_NormalizedContact' AND is_unique = 1)
+            DROP INDEX [IX_RsvpInvitationContacts_Channel_NormalizedContact] ON [RsvpInvitationContacts];
+        IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'[RsvpInvitationContacts]')
+            AND name = N'IX_RsvpInvitationContacts_Channel_NormalizedContact')
+            CREATE INDEX [IX_RsvpInvitationContacts_Channel_NormalizedContact] ON [RsvpInvitationContacts] ([Channel], [NormalizedContact]);
         IF OBJECT_ID(N'[RsvpVerificationChallenges]', N'U') IS NULL
         BEGIN
             CREATE TABLE [RsvpVerificationChallenges] (

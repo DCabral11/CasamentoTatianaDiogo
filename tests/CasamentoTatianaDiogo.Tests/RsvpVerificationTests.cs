@@ -72,7 +72,7 @@ public class RsvpVerificationTests : IDisposable
     [InlineData(RsvpVerificationChannel.Email, "not-an-email", null)]
     [InlineData(RsvpVerificationChannel.Email, "Ana <ana@example.test>", null)]
     [InlineData((RsvpVerificationChannel)1, "+351912345678", null)]
-    public void ContactsAreNormalizedBeforeUniquenessChecks(RsvpVerificationChannel channel, string value, string? expected) =>
+    public void ContactsAreNormalizedBeforeVerification(RsvpVerificationChannel channel, string value, string? expected) =>
         Assert.Equal(expected, RsvpContact.Normalize(channel, value));
 
     [Fact]
@@ -87,7 +87,7 @@ public class RsvpVerificationTests : IDisposable
 
     [Theory]
     [InlineData(RsvpVerificationChannel.Email, "ANA@EXAMPLE.TEST")]
-    public async Task EmailConfirmsOneFamilyAndRequiresVerificationForUpdates(RsvpVerificationChannel channel, string contact)
+    public async Task VerifiedSessionIsScopedToOneFamilyAndUpdatesRequireVerification(RsvpVerificationChannel channel, string contact)
     {
         var token = await Verified(guestId, channel, contact);
         using (var db = Db())
@@ -132,14 +132,39 @@ public class RsvpVerificationTests : IDisposable
     }
 
     [Theory]
-    [InlineData(RsvpVerificationChannel.Email, "ana@example.test", " ANA@EXAMPLE.TEST ")]
-    public async Task AContactCannotConfirmAnotherInvitation(RsvpVerificationChannel channel, string first, string duplicate)
+    [InlineData(RsvpVerificationChannel.Email, "ana@example.test", " ANA@EXAMPLE.TEST ", false)]
+    [InlineData(RsvpVerificationChannel.Email, "ana@example.test", " ANA@EXAMPLE.TEST ", true)]
+    public async Task AContactCanConfirmAndUpdateMultipleInvitations(RsvpVerificationChannel channel, string first, string duplicate, bool existingResponse)
     {
         await SaveFirst(channel, first);
+        if (existingResponse)
+        {
+            using var old = Db();
+            old.RsvpResponses.Add(new() { GuestId = otherGuestId, Status = RsvpStatus.NotAttending });
+            await old.SaveChangesAsync();
+        }
         time.Advance(TimeSpan.FromMinutes(1));
-        await Assert.ThrowsAsync<RsvpVerificationException>(() => Request(otherGuestId, channel, duplicate));
+        var otherToken = await Verified(otherGuestId, channel, duplicate);
+        using (var other = Db())
+        {
+            Assert.Null(await Verification(other).GetAccessAsync(otherToken, guestId));
+            var result = await Submit(other, new() { GuestId = otherGuestId, Status = RsvpStatus.Attending, ConfirmOverwrite = existingResponse }, otherToken, null, null);
+            Assert.True(result.Succeeded, result.Message);
+        }
+        foreach (var id in new[] { guestId, otherGuestId })
+        {
+            time.Advance(TimeSpan.FromMinutes(1));
+            var update = await Verified(id, channel, duplicate);
+            using var editing = Db();
+            var model = new RsvpSubmitViewModel { GuestId = id, Status = RsvpStatus.NotAttending, ConfirmOverwrite = true };
+            var result = await Submit(editing, model, update, null, null);
+            Assert.True(result.Succeeded, result.Message);
+        }
         using var db = Db();
-        Assert.Single(db.RsvpInvitationContacts);
+        Assert.Equal(2, await db.RsvpInvitationContacts.CountAsync());
+        Assert.All(await db.RsvpInvitationContacts.ToListAsync(), x => Assert.Equal("ana@example.test", x.NormalizedContact));
+        Assert.Equal(2, await db.RsvpResponses.CountAsync());
+        Assert.All(await db.RsvpResponses.ToListAsync(), x => Assert.Equal(RsvpStatus.NotAttending, x.Status));
     }
 
     [Fact]
@@ -284,7 +309,7 @@ public class RsvpVerificationTests : IDisposable
     }
 
     [Fact]
-    public async Task AContactVerifiedForTwoInvitationsCanOnlySaveOne()
+    public async Task AContactVerifiedForTwoInvitationsBeforeEitherIsSavedCanSaveBoth()
     {
         var first = await Verified(guestId, RsvpVerificationChannel.Email, "ana@example.test");
         time.Advance(TimeSpan.FromMinutes(1));
@@ -292,14 +317,15 @@ public class RsvpVerificationTests : IDisposable
         using (var db = Db()) Assert.True((await Submit(db, new() { GuestId = guestId, Status = RsvpStatus.Attending }, first, null, null)).Succeeded);
         using (var db = Db())
         {
-            Assert.False((await Submit(db, new() { GuestId = otherGuestId, Status = RsvpStatus.Attending }, second, null, null)).Succeeded);
-            Assert.Single(db.RsvpInvitationContacts);
-            Assert.Single(db.RsvpResponses);
+            var result = await Submit(db, new() { GuestId = otherGuestId, Status = RsvpStatus.Attending }, second, null, null);
+            Assert.True(result.Succeeded, result.Message);
+            Assert.Equal(2, await db.RsvpInvitationContacts.CountAsync());
+            Assert.Equal(2, await db.RsvpResponses.CountAsync());
         }
     }
 
     [Fact]
-    public async Task DatabaseConstraintsRejectBothKindsOfConflictingClaim()
+    public async Task DatabaseAllowsSharedEmailsAndKeepsOneContactPerInvitation()
     {
         using var db = Db();
         var family = (await db.Guests.FindAsync(guestId))!.FamilyId;
@@ -309,7 +335,8 @@ public class RsvpVerificationTests : IDisposable
         using (var competing = Db())
         {
             competing.RsvpInvitationContacts.Add(new() { FamilyId = otherFamily, Channel = RsvpVerificationChannel.Email, NormalizedContact = "ana@example.test" });
-            Assert.True(RsvpVerificationService.IsUniqueViolation(await Assert.ThrowsAsync<DbUpdateException>(() => competing.SaveChangesAsync())));
+            await competing.SaveChangesAsync();
+            Assert.Equal(2, await competing.RsvpInvitationContacts.CountAsync());
         }
         using (var competing = Db())
         {

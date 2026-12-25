@@ -284,11 +284,11 @@ namespace CasamentoTatianaDiogo.Migrations.PostgreSql
                         new
                         {
                             Id = 1,
-                            EmptyMessage = "Estamos a preparar as respostas às perguntas mais frequentes. Volta em breve!",
+                            EmptyMessage = "Estamos a preparar as respostas às vossas dúvidas. Volta em breve!",
                             Introduction = "Encontra aqui as respostas às dúvidas sobre o nosso dia.",
                             IsEnabled = false,
-                            NavigationLabel = "Perguntas frequentes",
-                            Title = "Perguntas frequentes",
+                            NavigationLabel = "Perguntas Frequentes",
+                            Title = "Perguntas Frequentes",
                             Version = new Guid("00000000-0000-0000-0000-000000000000")
                         });
                 });
@@ -322,8 +322,8 @@ namespace CasamentoTatianaDiogo.Migrations.PostgreSql
 
                     b.Property<string>("DisplayName")
                         .IsRequired()
-                        .HasMaxLength(220)
-                        .HasColumnType("character varying(220)");
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)");
 
                     b.Property<string>("Email")
                         .HasMaxLength(200)
@@ -891,8 +891,7 @@ namespace CasamentoTatianaDiogo.Migrations.PostgreSql
 
                     b.HasKey("FamilyId");
 
-                    b.HasIndex("Channel", "NormalizedContact")
-                        .IsUnique();
+                    b.HasIndex("Channel", "NormalizedContact");
 
                     b.ToTable("RsvpInvitationContacts");
                 });

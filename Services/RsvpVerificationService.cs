@@ -162,8 +162,7 @@ public class RsvpVerificationService(ApplicationDbContext db, IRsvpVerificationS
 
     private async Task<bool> ContactAllowedAsync(int familyId, RsvpVerificationChannel channel, string contact, CancellationToken ct = default) =>
         !await db.RsvpInvitationContacts.AnyAsync(x =>
-            (x.FamilyId == familyId && (x.Channel != channel || x.NormalizedContact != contact)) ||
-            (x.Channel == channel && x.NormalizedContact == contact && x.FamilyId != familyId), ct);
+            x.FamilyId == familyId && (x.Channel != channel || x.NormalizedContact != contact), ct);
 
     private async Task<bool> TryUseLimitAsync(string key, int maximum, TimeSpan cooldown, CancellationToken ct)
     {

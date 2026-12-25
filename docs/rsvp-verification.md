@@ -66,7 +66,7 @@ Os valores reais não devem ser colocados em `appsettings.json`, no Git ou na co
 
 ## Base de dados e validação
 
-A alteração para email não exige uma migração adicional. A migração `AddRsvpContactVerification`, criada para a verificação dos convites, continua a ser necessária se ainda não foi aplicada.
+A migração `AllowSharedRsvpEmail` retira a exclusividade global do email, preservando as associações e respostas existentes. Deve ser aplicada juntamente com o deploy desta alteração. A migração também alinha o limite de 250 caracteres do nome apresentado com o modelo atual; os textos personalizados das FAQs são preservados. Nas instalações SQL Server, a atualização idempotente substitui o índice único por um índice normal.
 
 Na tua máquina, na pasta do projeto, executa:
 
@@ -82,14 +82,14 @@ Depois de configurar e publicar:
 2. Pesquisa um convidado de teste e introduz um email a que tenhas acesso.
 3. Confirma a receção do código, incluindo a pasta de spam, e conclui a resposta.
 4. Volta a entrar com o mesmo email e confirma que consegues atualizar a resposta após nova verificação.
-5. Confirma que outro email não pode atualizar esse convite e que o primeiro email não pode confirmar outro convite.
+5. Usa o mesmo email para confirmar outro convite e, depois de nova verificação, substituir as respostas dos dois convites. Confirma que cada sessão só dá acesso ao convite para o qual foi verificada.
 
 ## Regras da aplicação
 
 - Um convite corresponde a uma família/grupo em `Families`, incluindo os seus convidados e acompanhantes autorizados.
 - O primeiro email é indicado pelo utilizador; não precisa de estar nos campos administrativos do convidado. A verificação comprova o acesso ao email indicado, não a identidade do destinatário do convite em papel.
 - O email fica associado ao convite apenas quando a primeira resposta é guardada com sucesso.
-- Um email normalizado só pode ficar associado a um convite. Um convite só pode ter um email de confirmação. As restrições únicas da base de dados também impedem associações concorrentes.
+- O mesmo email normalizado pode ficar associado a vários convites, tanto para novas confirmações como para substituições. Cada convite continua a ter um contacto associado e cada acesso exige um código desse convite; partilhar um email não partilha as sessões nem as respostas.
 - Uma atualização exige um novo código no mesmo email. Não é possível trocar de email na página pública. Maiúsculas/minúsculas e espaços nas extremidades não criam contactos diferentes.
 - Os códigos têm 6 algarismos, são guardados como hashes, expiram ao fim de 10 minutos e permitem até 5 tentativas. São de utilização única e um reenvio invalida o código anterior.
 - O reenvio tem uma espera mínima de 1 minuto e um máximo de 5 pedidos por email/hora, 20 por IP/hora e 10 por convite/hora. Os limites persistem entre instâncias.

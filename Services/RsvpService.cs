@@ -308,7 +308,8 @@ namespace CasamentoTatianaDiogo.Services
             catch (DbUpdateException ex) when (bindingAdded && RsvpVerificationService.IsUniqueViolation(ex))
             {
                 db.ChangeTracker.Clear();
-                return AppResult.Failure(ErrorCode.AccessDenied, RsvpVerificationService.ContactUnavailable);
+                // Only the per-family primary key is exclusive; email addresses can be shared.
+                return Conflict();
             }
             await emailNotifications.SendAsync(emailDetails);
 

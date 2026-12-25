@@ -11,6 +11,65 @@ namespace CasamentoTatianaDiogo.Tests;
 public class RsvpVerificationHttpTests
 {
     [Fact]
+    public async Task OneEmailCanCreateAndReplaceResponsesForTwoInvitationsWithSeparateVerification()
+    {
+        var sender = new RecordingVerificationSender();
+        var time = new MutableTime();
+        using var app = new HttpTests.TestApplication(verificationSender: sender, time: time);
+        using var first = app.Client();
+        using var second = app.Client();
+        var (guest, other) = await Seed(app);
+        var contact = WebUtility.HtmlDecode(await first.GetStringAsync($"/Rsvp/Contact/{guest}"));
+        Assert.Contains("Podes usar o mesmo email em vários convites", contact);
+        Assert.DoesNotContain("Cada email só pode confirmar um convite", contact);
+
+        async Task Respond(HttpClient client, int id, string email, string status, bool overwrite, string message)
+        {
+            var csrf = await HttpTests.AntiforgeryToken(client, $"/Rsvp/Contact/{id}");
+            var sent = await client.PostAsync("/Rsvp/SendCode", Form(new()
+            {
+                ["GuestId"] = id.ToString(), ["Contact"] = email, ["__RequestVerificationToken"] = csrf
+            }));
+            Assert.Equal(HttpStatusCode.OK, sent.StatusCode);
+            Assert.Contains("name=\"Code\"", await sent.Content.ReadAsStringAsync());
+            var verified = await client.PostAsync("/Rsvp/Verify", Form(new()
+            {
+                ["Code"] = sender.Code, ["__RequestVerificationToken"] = csrf
+            }));
+            Assert.Equal(HttpStatusCode.Redirect, verified.StatusCode);
+            var outside = id == guest ? other : guest;
+            Assert.Equal(HttpStatusCode.Redirect, (await client.GetAsync($"/Rsvp/Select/{outside}")).StatusCode);
+            var saved = await client.PostAsync("/Rsvp/Submit", Form(new()
+            {
+                ["GuestId"] = id.ToString(), ["EditSessionId"] = await EditId(client, id),
+                ["Status"] = status, ["ConfirmOverwrite"] = overwrite.ToString(), ["Message"] = message,
+                ["__RequestVerificationToken"] = csrf
+            }));
+            Assert.Equal(HttpStatusCode.Redirect, saved.StatusCode);
+            Assert.Equal("/Rsvp/Receipt", saved.Headers.Location!.OriginalString);
+            Assert.Contains(message, WebUtility.HtmlDecode(await client.GetStringAsync("/Rsvp/Receipt")));
+        }
+
+        await Respond(first, guest, "partilhado@example.test", "Attending", false, "Primeiro convite");
+        time.Advance(TimeSpan.FromMinutes(1));
+        await Respond(second, other, " PARTILHADO@EXAMPLE.TEST ", "Attending", false, "Segundo convite");
+        time.Advance(TimeSpan.FromMinutes(1));
+        await Respond(first, guest, "partilhado@example.test", "NotAttending", true, "Primeira substituição");
+        time.Advance(TimeSpan.FromMinutes(1));
+        await Respond(second, other, "partilhado@example.test", "NotAttending", true, "Segunda substituição");
+
+        using var scope = app.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        Assert.Equal(2, await db.RsvpInvitationContacts.CountAsync());
+        Assert.All(await db.RsvpInvitationContacts.ToListAsync(), x => Assert.Equal("partilhado@example.test", x.NormalizedContact));
+        var responses = await db.RsvpResponses.OrderBy(x => x.GuestId).ToListAsync();
+        Assert.Equal(2, responses.Count);
+        Assert.All(responses, x => Assert.Equal(Models.Enums.RsvpStatus.NotAttending, x.Status));
+        Assert.Equal("Primeira substituição", responses.Single(x => x.GuestId == guest).Message);
+        Assert.Equal("Segunda substituição", responses.Single(x => x.GuestId == other).Message);
+    }
+
+    [Fact]
     public async Task BrowserFlowRequiresEmailCodeBeforeReadingAndSavingAndLocksTheChosenContact()
     {
         var sender = new RecordingVerificationSender();
