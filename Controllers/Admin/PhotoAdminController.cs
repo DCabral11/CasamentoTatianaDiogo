@@ -3,6 +3,7 @@
 using CasamentoTatianaDiogo.Data;
 using CasamentoTatianaDiogo.Models;
 using CasamentoTatianaDiogo.Services;
+using CasamentoTatianaDiogo.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -14,7 +15,7 @@ namespace CasamentoTatianaDiogo.Controllers.Admin
 {
     [Authorize(Roles = "Admin")]
     [Route("Admin/Photos/[action]/{id?}")]
-    public class PhotoAdminController(ApplicationDbContext db, WeddingClock clock) : Controller
+    public class PhotoAdminController(ApplicationDbContext db, WeddingClock clock, GoogleDriveOAuthService oauth, IGoogleDriveFolders folders) : Controller
     {
         #region Controller - General Methods
 
@@ -50,7 +51,13 @@ namespace CasamentoTatianaDiogo.Controllers.Admin
             return View("~/Views/Admin/Photos/Index.cshtml", await query.ToListAsync(page.Cancellation));
         }
 
-        public async Task<IActionResult> Settings() => View("~/Views/Admin/Photos/Settings.cshtml", await db.PhotoUploadSettings.FirstAsync());
+        public async Task<IActionResult> Settings() => await SettingsView(await db.PhotoUploadSettings.FirstAsync());
+
+        private async Task<IActionResult> SettingsView(PhotoUploadSettings model)
+        {
+            ViewData["DriveConnection"] = await oauth.StatusAsync(HttpContext.RequestAborted);
+            return View("~/Views/Admin/Photos/Settings.cshtml", model);
+        }
 
         #endregion
 
@@ -59,8 +66,26 @@ namespace CasamentoTatianaDiogo.Controllers.Admin
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Settings(PhotoUploadSettings m)
         {
+            if (oauth.IsSelected && m.IsEnabled && ModelState.IsValid)
+            {
+                var connection = await oauth.StatusAsync(HttpContext.RequestAborted);
+                if (!connection.Connected)
+                    ModelState.AddModelError("", T("Liga a conta Google e prepara a pasta antes de ativar o envio de fotografias."));
+                else if (string.IsNullOrWhiteSpace(m.GoogleDriveFolderId))
+                    ModelState.AddModelError(nameof(m.GoogleDriveFolderId), T("Prepara a pasta de fotografias antes de ativar o envio."));
+                else
+                {
+                    try { await folders.GetFolderAsync(m.GoogleDriveFolderId.Trim(), HttpContext.RequestAborted); }
+                    catch (Exception exception) when (exception is Google.GoogleApiException or Google.Apis.Auth.OAuth2.Responses.TokenResponseException or HttpRequestException or InvalidOperationException)
+                    {
+                        ModelState.AddModelError(nameof(m.GoogleDriveFolderId), T("A aplicação não tem acesso de escrita a esta pasta. Usa a pasta preparada pela aplicação ou volta a ligar a conta Google."));
+                    }
+                }
+            }
             if (!ModelState.IsValid)
-                return View("~/Views/Admin/Photos/Settings.cshtml", m);
+                return await SettingsView(m);
+
+            m.GoogleDriveFolderId = m.GoogleDriveFolderId?.Trim();
 
             db.Update(m);
 

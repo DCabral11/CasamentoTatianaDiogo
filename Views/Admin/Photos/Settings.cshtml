@@ -1,12 +1,45 @@
 @model PhotoUploadSettings
 @{
     ViewData["Title"] = T("Definições da galeria");
+    var driveConnection = (CasamentoTatianaDiogo.Services.GoogleDriveConnectionStatus)ViewData["DriveConnection"]!;
 }
 <div class="container py-5 narrow">
     <header class="mb-3">
         <h1 class="mb-1">@T("Definições da galeria")</h1>
         <p class="text-muted mb-0">@T("Controla quando os convidados podem enviar fotografias e quais os ficheiros aceites.")</p>
     </header>
+    <section class="elegant-card p-4 mb-4" aria-labelledby="drive-connection-title">
+        <h2 id="drive-connection-title" class="h4">@T("Google Drive pessoal")</h2>
+        <p>@T("Liga a tua conta Google para guardar as fotografias no teu próprio Drive. Os convidados enviam pelo site, sem iniciar sessão no Google.")</p>
+        @if (driveConnection.Connected)
+        {
+            <p class="text-success"><i class="bi bi-check-circle me-1" aria-hidden="true"></i>@T("Conta Google ligada")</p>
+            <p class="small text-muted">@T("A pasta preparada pela aplicação aparece em O meu disco. Podes mudar-lhe o nome ou movê-la dentro do teu Drive.")</p>
+            <div class="d-flex flex-wrap gap-2">
+                <form asp-controller="GoogleDrive" asp-action="PrepareFolder" method="post">
+                    <input type="hidden" name="connectionId" value="@driveConnection.ConnectionId" />
+                    <button class="btn btn-primary" type="submit"><i class="bi bi-folder-plus me-1" aria-hidden="true"></i>@T("Preparar pasta de fotografias")</button>
+                </form>
+                <form asp-controller="GoogleDrive" asp-action="Connect" method="post">
+                    <button class="btn btn-outline-primary" type="submit">@T("Voltar a autorizar")</button>
+                </form>
+                <form asp-controller="GoogleDrive" asp-action="Disconnect" method="post">
+                    <input type="hidden" name="connectionId" value="@driveConnection.ConnectionId" />
+                    <button class="btn btn-link" type="submit">@T("Desligar conta Google")</button>
+                </form>
+            </div>
+        }
+        else if (driveConnection.Configured)
+        {
+            <form asp-controller="GoogleDrive" asp-action="Connect" method="post">
+                <button class="btn btn-outline-primary" type="submit"><i class="bi bi-google me-1" aria-hidden="true"></i>@T("Ligar conta Google")</button>
+            </form>
+        }
+        else
+        {
+            <p class="small text-muted mb-0">@T("Configura o cliente OAuth do Google Drive no servidor para ligar uma conta pessoal.")</p>
+        }
+    </section>
     <form method="post" class="admin-form">
         @Html.AntiForgeryToken()<input asp-for="Id" type="hidden" /><partial name="_FormErrors" />
         <div class="form-check mb-4"><input asp-for="IsEnabled" class="form-check-input" /><label asp-for="IsEnabled" class="form-check-label">@T("Permitir envio de fotografias")</label></div>

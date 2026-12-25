@@ -283,6 +283,8 @@ public class HttpTests
         private readonly IRsvpVerificationSender? verificationSender;
         private readonly TimeProvider? time;
         private readonly DbCommandInterceptor? queries;
+        public IReadOnlyDictionary<string, string?> ConfigurationOverrides { get; init; } = new Dictionary<string, string?>();
+        public Action<IServiceCollection>? ServicesOverride { get; init; }
         public TestApplication(bool initializeSchema = true, IRsvpVerificationSender? verificationSender = null, TimeProvider? time = null, DbCommandInterceptor? queries = null)
         {
             this.queries = queries;
@@ -311,6 +313,7 @@ public class HttpTests
                 ["Database:Provider"] = "SqlServer",
                 ["ConnectionStrings:DefaultConnection"] = "Server=unused;Database=unused;User Id=unused;Password=unused;TrustServerCertificate=true"
             }));
+            builder.ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(ConfigurationOverrides));
             builder.ConfigureServices(services =>
             {
                 if (time != null)
@@ -342,6 +345,7 @@ public class HttpTests
                     db.PhotoUploadSettings.Add(new PhotoUploadSettings { IsEnabled = true, GoogleDriveFolderId = "test-folder" });
                     db.SaveChanges();
                 }
+                ServicesOverride?.Invoke(services);
             });
         }
 

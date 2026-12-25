@@ -3898,4 +3898,84 @@ Se não pediste este código, ignora esta mensagem.</comment>
     <value>Bootstrap icon</value>
     <comment>Ícone Bootstrap</comment>
   </data>
+  <data name="Text2B216F279C3276F405CA53D9B0F69B322E7AB4C41989151FEF57D669A28F2DB2" xml:space="preserve">
+    <value>Configure the Google Drive OAuth client on the server to connect a personal account.</value>
+    <comment>Configura o cliente OAuth do Google Drive no servidor para ligar uma conta pessoal.</comment>
+  </data>
+  <data name="TextE43674E2F1FEEA8631348E2E1DED9C156428CC34128A250F0D2D95E5A4E3B085" xml:space="preserve">
+    <value>Open the application at the address configured for the Google Drive connection.</value>
+    <comment>Abre a aplicação pelo endereço configurado para a ligação ao Google Drive.</comment>
+  </data>
+  <data name="TextE26DD12BE09F24E7562B933A75A626F65AD2643107891720A1087EE5633FE432" xml:space="preserve">
+    <value>The Google Drive connection request has expired or is invalid. Start the connection again.</value>
+    <comment>A ligação ao Google Drive expirou ou não é válida. Inicia novamente a ligação.</comment>
+  </data>
+  <data name="TextAEA8B4377EB12E9251616D6CF2F7EA59627B96F2F82C39E6C2F9C28A3108F1D6" xml:space="preserve">
+    <value>Google Drive authorization was cancelled. You can try again.</value>
+    <comment>A autorização do Google Drive foi cancelada. Podes tentar novamente.</comment>
+  </data>
+  <data name="Text97DA1305F59A81C74D375D371876F4AD59527504F3ECF9891084BDC44BD9DCAD" xml:space="preserve">
+    <value>Google account connected. Prepare the photo folder to finish setup.</value>
+    <comment>Conta Google ligada. Prepara a pasta de fotografias para concluir a configuração.</comment>
+  </data>
+  <data name="Text0F3DD93DBC3F21CE381FF152B88540389F1E98ECB163F36C6E8714C73C192575" xml:space="preserve">
+    <value>Google Drive could not be connected. Check the configuration and authorize access again.</value>
+    <comment>Não foi possível ligar o Google Drive. Confirma a configuração e autoriza novamente o acesso.</comment>
+  </data>
+  <data name="Text75DF0404D46D8726BA26BD6B943B488E1F2715EE22A3411849D4B8EACD93981B" xml:space="preserve">
+    <value>The photo folder is ready in your Google Drive. You can now enable uploads.</value>
+    <comment>Pasta de fotografias preparada no teu Google Drive. Já podes ativar o envio.</comment>
+  </data>
+  <data name="TextDA62E5ABC5F2B793DB35EA80AF45498684E0D264DF987EAB9A2AE52791896216" xml:space="preserve">
+    <value>The folder could not be prepared. Reconnect your Google account and try again.</value>
+    <comment>Não foi possível preparar a pasta. Volta a ligar a conta Google e tenta novamente.</comment>
+  </data>
+  <data name="TextCFBEBDB0174968843D6AF527737869E81D54E8F1D42AE6BE564767141AFDDB6C" xml:space="preserve">
+    <value>Google account disconnected from the application. Your photos remain in your Google Drive.</value>
+    <comment>Conta Google desligada da aplicação. As fotografias continuam guardadas no teu Google Drive.</comment>
+  </data>
+  <data name="Text9F17782ED5903DF6237B61C3B14954691FEB5EF1D8EB7C884A22ADDD046F0F0E" xml:space="preserve">
+    <value>Connect your Google account and prepare the folder before enabling photo uploads.</value>
+    <comment>Liga a conta Google e prepara a pasta antes de ativar o envio de fotografias.</comment>
+  </data>
+  <data name="Text96C088E02A0DF08127B0E71E4FDEE54E6859D31371C90BC60955E7A51D79A350" xml:space="preserve">
+    <value>Prepare the photo folder before enabling uploads.</value>
+    <comment>Prepara a pasta de fotografias antes de ativar o envio.</comment>
+  </data>
+  <data name="TextB6C515F4B817118FFD668855B250778B26AE0D52D376968DD05EA061014B0049" xml:space="preserve">
+    <value>The application cannot write to this folder. Use the folder prepared by the application or reconnect your Google account.</value>
+    <comment>A aplicação não tem acesso de escrita a esta pasta. Usa a pasta preparada pela aplicação ou volta a ligar a conta Google.</comment>
+  </data>
+  <data name="TextE46B50F85B8A5EE538A73DB17DF3FADC0012195A90BFCD8C194160CF0D5C5EF5" xml:space="preserve">
+    <value>Personal Google Drive</value>
+    <comment>Google Drive pessoal</comment>
+  </data>
+  <data name="Text2CC713D6B39F04F32DB3617E751110DCA140119D481A01D03BC74CECDD374A8A" xml:space="preserve">
+    <value>Connect your Google account to save photos in your own Drive. Guests upload through the site without signing in to Google.</value>
+    <comment>Liga a tua conta Google para guardar as fotografias no teu próprio Drive. Os convidados enviam pelo site, sem iniciar sessão no Google.</comment>
+  </data>
+  <data name="Text96F723928360E83D4704D7CBA359B972DF3BEEC4CC371AC6177D063A4FBF3BD6" xml:space="preserve">
+    <value>Google account connected</value>
+    <comment>Conta Google ligada</comment>
+  </data>
+  <data name="TextFB29EDEF188885F990569C90FDFF708D99FE36E751E5060384B3AAF1C9EC0B69" xml:space="preserve">
+    <value>The folder prepared by the application appears in My Drive. You can rename it or move it within your Drive.</value>
+    <comment>A pasta preparada pela aplicação aparece em O meu disco. Podes mudar-lhe o nome ou movê-la dentro do teu Drive.</comment>
+  </data>
+  <data name="TextE46043423245F3A460D5C160F53A015995D1F123016F5127DB8A5C9072FEC06A" xml:space="preserve">
+    <value>Prepare photo folder</value>
+    <comment>Preparar pasta de fotografias</comment>
+  </data>
+  <data name="Text2AAD7DD4549B3DBC56B23C76FB3C31F2A686189632F9D26EBA83A6762EDDB32F" xml:space="preserve">
+    <value>Authorize again</value>
+    <comment>Voltar a autorizar</comment>
+  </data>
+  <data name="Text46E0918A6DBFBDE1172AA2FC4CAC8EA35E63DB30ED589F63F004DA95485D643D" xml:space="preserve">
+    <value>Disconnect Google account</value>
+    <comment>Desligar conta Google</comment>
+  </data>
+  <data name="TextD747574DB3DCF3F4C28122D3505B0BF24491DC80192AA30A3FD3C9BD1702577D" xml:space="preserve">
+    <value>Connect Google account</value>
+    <comment>Ligar conta Google</comment>
+  </data>
 </root>

@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 
 namespace CasamentoTatianaDiogo.Services
 {
-    public class PhotoUploadService(ApplicationDbContext db, IWeddingSettingsService settingsSvc, IGoogleDriveService drive, WeddingClock clock) : IPhotoUploadService
+    public class PhotoUploadService(ApplicationDbContext db, IWeddingSettingsService settingsSvc, IGoogleDriveService drive, WeddingClock clock, GoogleDriveOAuthService? oauth = null) : IPhotoUploadService
     {
         public async Task<(bool open, string message, PhotoUploadSettings settings)> GetWindowAsync()
         {
@@ -15,6 +15,9 @@ namespace CasamentoTatianaDiogo.Services
 
             if (!s.IsEnabled)
                 return (false, T("O envio de fotografias não está disponível neste momento."), s);
+
+            if (oauth?.IsSelected == true && !(await oauth.StatusAsync()).Connected)
+                return (false, T("O envio de fotografias ainda está a ser preparado. Tenta novamente mais tarde."), s);
 
             if (s.OpensAt.HasValue && now < s.OpensAt.Value)
                 return (false, TF($"O envio de fotografias abre em {s.OpensAt.Value:dd/MM/yyyy 'às' HH:mm}."), s);

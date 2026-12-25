@@ -60,7 +60,8 @@ Add these environment variables in Project Settings:
 | --- | --- |
 | `DATABASE_URL` (or `POSTGRES_URL`) | PostgreSQL pooled runtime connection URL. The Neon Marketplace integration can supply it automatically. |
 | `DATABASE_URL_UNPOOLED` (or `POSTGRES_URL_NON_POOLING`) | Direct connection for the environment running database setup; ignored during normal runtime when a runtime URL is configured. |
-| `GoogleDrive__CredentialsBase64` | Optional service-account JSON encoded as Base64; required when enabling photos unless another supported credential format is configured. |
+| `GoogleDrive__CredentialsBase64` | Optional service-account JSON encoded as Base64, for Workspace Shared drives when no OAuth client is configured. |
+| `GoogleDrive__OAuth__ClientId`, `GoogleDrive__OAuth__ClientSecret`, `GoogleDrive__OAuth__RedirectUri` | OAuth Web client for a personal Gmail Drive. Follow the [personal Drive setup guide](google-drive-oauth.md), then connect the account and prepare the folder in gallery settings. |
 | `RsvpEmail__*` | Optional SMTP configuration; see `.env.example`. Notifications are disabled by default. |
 | `RsvpVerification__Email__Enabled` | Enable RSVP verification emails using the SMTP settings above. See the [step-by-step Gmail/Vercel setup guide](rsvp-verification.md) for values and where to obtain them. |
 
@@ -79,7 +80,9 @@ After deployment, verify:
 
 ## 4. Enable Google Drive photos
 
-Enable the Google Drive API for a Google Cloud project and create a service account. Use a Google Workspace **Shared drive**, grant that service account sufficient access, and enter the destination folder ID under Admin > Photos > Settings. Service accounts do not have personal Drive storage quota; a personal My Drive folder shared with the account is insufficient for this service-account-only setup.
+For a **personal Gmail account**, use the [Google Drive OAuth setup](google-drive-oauth.md). Configure the three OAuth client variables, connect the account in **Admin → Gallery settings**, and click **Prepare photo folder**. The app creates a private folder in the authorized user's My Drive and fills in its ID. Uploads use that user's storage, and the official Google SDK renews access automatically. The server stores protected tokens in the existing Identity token table; no migration is needed.
+
+For a **Google Workspace Shared drive**, the service-account configuration remains available when no OAuth client is selected. Enable the Google Drive API, create a service account, grant it upload access to a shared drive, and enter the destination folder ID under Admin > Photos > Settings. Service accounts do not have personal Drive storage quota; sharing a personal My Drive folder with a service account is insufficient.
 
 Set either `GoogleDrive__CredentialsBase64` or `GoogleDrive__CredentialsJson` in Vercel. For example, to copy the Base64 value locally without displaying it:
 

@@ -11,7 +11,7 @@ using Google.Apis.Upload;
 
 namespace CasamentoTatianaDiogo.Services;
 
-public class GoogleDriveService(IConfiguration config) : IGoogleDriveService
+public class GoogleDriveService(IConfiguration config, GoogleDriveOAuthService oauth, Google.Apis.Http.IHttpClientFactory http) : IGoogleDriveService, IGoogleDriveFolders
 {
     private readonly Lazy<GoogleCredential> credential = new(() => LoadCredential(config));
 
@@ -28,15 +28,16 @@ public class GoogleDriveService(IConfiguration config) : IGoogleDriveService
             .CreateScoped(DriveService.Scope.DriveFile);
     }
 
-    private DriveService CreateService() => new(new BaseClientService.Initializer
+    private async Task<DriveService> CreateServiceAsync(CancellationToken ct) => new(new BaseClientService.Initializer
         {
-            HttpClientInitializer = credential.Value,
+            HttpClientInitializer = oauth.IsSelected ? await oauth.CredentialAsync(ct) : credential.Value,
+            HttpClientFactory = http,
             ApplicationName = "CasamentoTatianaDiogo"
         });
 
     public async Task<DriveUploadResult> UploadAsync(Stream stream, string fileName, string contentType, string folderId, CancellationToken ct)
     {
-        using var service = CreateService();
+        using var service = await CreateServiceAsync(ct);
         var request = service.Files.Create(new Google.Apis.Drive.v3.Data.File { Name = fileName, Parents = [folderId] }, stream, contentType);
         request.SupportsAllDrives = true;
         request.Fields = "id,webViewLink";
@@ -48,7 +49,7 @@ public class GoogleDriveService(IConfiguration config) : IGoogleDriveService
 
     public async Task<DriveUploadSession> BeginUploadAsync(string fileName, string contentType, long size, string folderId, CancellationToken ct)
     {
-        using var service = CreateService();
+        using var service = await CreateServiceAsync(ct);
         // A stable ID lets a retry recover if Drive commits the file before our DB save succeeds.
         var generate = service.Files.GenerateIds();
         generate.Count = 1;
@@ -72,7 +73,7 @@ public class GoogleDriveService(IConfiguration config) : IGoogleDriveService
 
     public async Task<DriveChunkResult> UploadChunkAsync(string uploadUri, string fileId, Stream stream, long offset, long length, long total, CancellationToken ct)
     {
-        using var service = CreateService();
+        using var service = await CreateServiceAsync(ct);
         using var request = new HttpRequestMessage(HttpMethod.Put, uploadUri) { Content = new StreamContent(stream) };
         request.Content.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
         request.Content.Headers.ContentLength = length;
@@ -101,5 +102,37 @@ public class GoogleDriveService(IConfiguration config) : IGoogleDriveService
             throw new IOException("Google Drive returned an unexpected file ID.");
         return new DriveChunkResult(total, new DriveUploadResult(fileId,
             root.TryGetProperty("webViewLink", out var link) ? link.GetString() : $"https://drive.google.com/file/d/{fileId}/view"));
+    }
+
+    public async Task<DriveFolder> CreatePhotoFolderAsync(CancellationToken ct)
+    {
+        using var service = await CreateServiceAsync(ct);
+        var list = service.Files.List();
+        list.Q = "trashed = false and mimeType = 'application/vnd.google-apps.folder' and appProperties has { key='wedding-photo-folder' and value='1' }";
+        list.Fields = "files(id,name)";
+        list.PageSize = 1;
+        list.OrderBy = "createdTime";
+        var existing = (await list.ExecuteAsync(ct)).Files.FirstOrDefault();
+        if (existing != null) return new(existing.Id, existing.Name);
+        var create = service.Files.Create(new Google.Apis.Drive.v3.Data.File
+        {
+            Name = "Fotografias do casamento", MimeType = "application/vnd.google-apps.folder",
+            AppProperties = new Dictionary<string, string> { ["wedding-photo-folder"] = "1" }
+        });
+        create.Fields = "id,name";
+        var folder = await create.ExecuteAsync(ct);
+        return new(folder.Id, folder.Name);
+    }
+
+    public async Task<DriveFolder> GetFolderAsync(string folderId, CancellationToken ct)
+    {
+        using var service = await CreateServiceAsync(ct);
+        var get = service.Files.Get(folderId);
+        get.Fields = "id,name,mimeType,trashed,capabilities(canAddChildren)";
+        get.SupportsAllDrives = true;
+        var folder = await get.ExecuteAsync(ct);
+        if (folder.MimeType != "application/vnd.google-apps.folder" || folder.Trashed == true || folder.Capabilities?.CanAddChildren != true)
+            throw new InvalidOperationException("The selected Drive folder does not allow uploads.");
+        return new(folder.Id, folder.Name);
     }
 }
