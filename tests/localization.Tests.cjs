@@ -9,13 +9,15 @@ const source = readFileSync(join(__dirname, '../wwwroot/js/localization.js'), 'u
 function browser() {
     const events = [];
     const handlers = {};
-    const select = { addEventListener: (name, callback) => { handlers[name] = callback; } };
-    const button = { hidden: false };
     const form = {
         elements: { returnUrl: { value: '/Rsvp/Select/1?editSessionId=abc' } },
-        querySelector: selector => selector === 'select' ? select : button,
         addEventListener: (name, callback) => { handlers['form-' + name] = callback; },
-        requestSubmit() { handlers['form-submit'](); events.push('submitted'); }
+        submit(language) {
+            const event = { submitter: { value: language }, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+            handlers['form-submit'](event);
+            if (!event.defaultPrevented) events.push('submitted');
+            return event;
+        }
     };
     const document = {
         documentElement: { lang: 'en-GB' },
@@ -24,7 +26,7 @@ function browser() {
     };
     const window = { dispatchEvent: event => { events.push(event.type); } };
     vm.runInNewContext(source, { document, window, location: { hash: '#family' }, Event: class { constructor(type) { this.type = type; } } });
-    return { window, document, form, button, handlers, events };
+    return { window, document, form, handlers, events };
 }
 
 test('formats translated browser messages and preserves unrecognised text', () => {
@@ -35,10 +37,17 @@ test('formats translated browser messages and preserves unrecognised text', () =
 
 test('saves drafts before posting the language preference and retains the current section', () => {
     const page = browser();
-    assert.equal(page.button.hidden, true);
-    page.handlers.change();
+    page.form.submit('fr');
     assert.deepEqual(page.events, ['wedding:before-language-change', 'submitted']);
     assert.equal(page.form.elements.returnUrl.value, '/Rsvp/Select/1?editSessionId=abc#family');
+});
+
+test('choosing the current language keeps the current page and editable answers in place', () => {
+    const page = browser();
+    const submit = page.form.submit('en');
+    assert.equal(submit.defaultPrevented, true);
+    assert.deepEqual(page.events, []);
+    assert.equal(page.form.elements.returnUrl.value, '/Rsvp/Select/1?editSessionId=abc');
 });
 
 test('updates the music shell language and message catalog without reloading the player', () => {

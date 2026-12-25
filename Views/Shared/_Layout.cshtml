@@ -22,9 +22,10 @@
 <html lang="@System.Globalization.CultureInfo.CurrentUICulture.Name" data-bs-theme="@theme.Mode" style="@theme.Variables">
     <head>
         <meta charset="utf-8" />
-        <meta name="viewport" content="width = device-width, initial-scale = 1" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
 
         <title>@ViewData["Title"] @T("- Casamento Tatiana & Diogo")</title>
+        <partial name="_Favicons" />
 
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet" />
@@ -50,11 +51,6 @@
                         @(isAdminDashboard ? T("Voltar ao site") : T("Voltar ao painel"))
                     </a>
                 }
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="@T("Menu principal")">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <partial name="_LanguageSelector" model="CasamentoTatianaDiogo.Services.LanguageNavigation.ReturnUrl(ViewContext, Url)" />
                 <div id="nav" class="collapse navbar-collapse">
                     <ul class="navbar-nav ms-auto align-items-lg-center">
                         <li class="nav-item">
@@ -71,6 +67,12 @@
                             <li class="nav-item"><a class="nav-link" asp-controller="Faq" asp-action="Index" aria-current="@(currentController == "Faq" ? "page" : null)">@faqSettings.NavigationLabel</a></li>
                         }
                     </ul>
+                </div>
+                <div class="navbar-tools">
+                    <partial name="_LanguageSelector" model="CasamentoTatianaDiogo.Services.LanguageNavigation.ReturnUrl(ViewContext, Url)" />
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="@T("Menu principal")">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
                 </div>
             </div>
         </nav>

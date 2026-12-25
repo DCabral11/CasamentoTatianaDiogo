@@ -1,13 +1,17 @@
 @using CasamentoTatianaDiogo.Services
 @model string
-<form asp-controller="Language" asp-action="Change" method="post" class="language-selector" data-language-form>
+<form asp-controller="Language" asp-action="Change" method="post" class="language-selector" data-language-form aria-label="@T("Idioma")">
     <input type="hidden" name="returnUrl" value="@Model" />
-    <label for="application-language" class="visually-hidden">@T("Idioma")</label>
-    <i class="bi bi-translate" aria-hidden="true"></i>
-    <select id="application-language" name="language" aria-label="@T("Idioma")">
-        <option value="pt" selected="@(Language == "pt")" lang="pt-PT">Português</option>
-        <option value="en" selected="@(Language == "en")" lang="en-GB">English</option>
-        <option value="fr" selected="@(Language == "fr")" lang="fr-FR">Français</option>
-    </select>
-    <button type="submit" class="btn btn-sm btn-outline-primary" data-language-submit>@T("Alterar")</button>
+    <span class="language-selector__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <ellipse cx="12" cy="12" rx="4" ry="9" />
+            <path d="M3 12h18M5 6.5c4 2 10 2 14 0M5 17.5c4-2 10-2 14 0" />
+        </svg>
+    </span>
+    <div class="language-selector__options" role="group" aria-label="@T("Idioma")">
+        <button type="submit" name="language" value="pt" class="language-option @(Language == "pt" ? "is-active" : null)" aria-pressed="@(Language == "pt" ? "true" : "false")" aria-label="Português" title="Português" lang="pt-PT"><span aria-hidden="true">PT</span></button>
+        <button type="submit" name="language" value="en" class="language-option @(Language == "en" ? "is-active" : null)" aria-pressed="@(Language == "en" ? "true" : "false")" aria-label="English" title="English" lang="en-GB"><span aria-hidden="true">EN</span></button>
+        <button type="submit" name="language" value="fr" class="language-option @(Language == "fr" ? "is-active" : null)" aria-pressed="@(Language == "fr" ? "true" : "false")" aria-label="Français" title="Français" lang="fr-FR"><span aria-hidden="true">FR</span></button>
+    </div>
 </form>

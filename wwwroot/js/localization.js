@@ -13,9 +13,11 @@
         });
     };
     document.querySelectorAll('[data-language-form]').forEach(form => {
-        form.querySelector('[data-language-submit]').hidden = true;
-        form.querySelector('select').addEventListener('change', () => form.requestSubmit());
-        form.addEventListener('submit', () => {
+        form.addEventListener('submit', event => {
+            if (event.submitter?.value === document.documentElement.lang.split('-')[0]) {
+                event.preventDefault();
+                return;
+            }
             window.dispatchEvent(new Event('wedding:before-language-change'));
             const destination = form.elements.returnUrl;
             if (location.hash && !destination.value.includes('#')) destination.value += location.hash;
