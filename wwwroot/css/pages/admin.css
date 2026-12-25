@@ -21,7 +21,7 @@
     padding-top: 1rem;
     border-top: 1px solid var(--line);
 }
-@media (max-width: 1199.98px) {
+@media (max-width: 1399.98px) {
     .admin-navbar .navbar-brand {
         flex: 1 1 0;
         min-width: 0;

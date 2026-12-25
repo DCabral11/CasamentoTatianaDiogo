@@ -4,11 +4,13 @@
 @inject SignInManager<ApplicationUser> SignInManager
 @inject CasamentoTatianaDiogo.Services.Interfaces.ISiteContentService SiteContent
 @inject CasamentoTatianaDiogo.Services.SiteThemeService SiteTheme
+@inject CasamentoTatianaDiogo.Services.Interfaces.IWeddingSettingsService WeddingSettings
 @inject CasamentoTatianaDiogo.Services.FaqService Faqs
 
 @{
     var siteText = await SiteContent.GetAsync();
     var theme = await SiteTheme.GetAsync();
+    var wedding = await WeddingSettings.GetPresentationAsync();
     var faqSettings = await Faqs.GetSettingsAsync();
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
     var isAdminScreen = Context.Request.Path.StartsWithSegments("/Admin");
@@ -39,10 +41,20 @@
 
     <body class="@(isAdminScreen ? "admin-screen" : "")" data-post-result="@(HttpMethods.IsPost(Context.Request.Method) ? "true" : null)">
         <a class="skip-link" href="#main-content">@T("Saltar para o conteúdo")</a>
-        <nav class="navbar @(showAdminReturn ? "admin-navbar navbar-expand-xl" : "navbar-expand-lg") navbar-light navbar-logo-bg shadow-sm sticky-top" aria-label="@T("Navegação principal")">
+        <nav class="navbar site-navbar @(showAdminReturn ? "admin-navbar navbar-expand-xxl" : "navbar-expand-xl") navbar-light navbar-logo-bg sticky-top" aria-label="@T("Navegação principal")">
             <div class="container">
-                <a class="navbar-brand" asp-controller="Home" asp-action="Index" aria-label="@siteText.GetValueOrDefault("NavHome", T("Início"))" aria-current="@(currentController == "Home" && Equals(ViewContext.RouteData.Values["action"], "Index") ? "page" : null)">
+                <a class="navbar-brand site-brand" asp-controller="Home" asp-action="Index" aria-label="@T("Casamento Tatiana & Diogo")">
                     <img src="@theme.Logo" class="nav-logo" alt="" onerror="this.onerror=null;this.src='/images/navbar.png'" />
+                    @if (!showAdminReturn)
+                    {
+                        <span class="site-brand__text" aria-hidden="true">
+                            <span class="site-brand__names">@wedding.BrideName <span class="site-brand__ampersand">&amp;</span> @wedding.GroomName</span>
+                            @if (wedding.WeddingDateTime.HasValue)
+                            {
+                                <span class="site-brand__date">@wedding.WeddingDateTime.Value.ToString("dd . MM . yyyy", System.Globalization.CultureInfo.InvariantCulture)</span>
+                            }
+                        </span>
+                    }
                 </a>
                 @if (showAdminReturn)
                 {
@@ -51,27 +63,30 @@
                         @(isAdminDashboard ? T("Voltar ao site") : T("Voltar ao painel"))
                     </a>
                 }
-                <div id="nav" class="collapse navbar-collapse">
-                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                <div id="nav" class="collapse navbar-collapse site-nav-panel">
+                    <ul class="navbar-nav site-nav-links ms-auto">
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Rsvp" asp-action="Index" aria-current="@(currentController == "Rsvp" ? "location" : null)">@siteText.GetValueOrDefault("NavRsvp", T("Confirmar presença"))</a>
+                            <a class="nav-link" asp-controller="Home" asp-action="Index" aria-current="@(currentController == "Home" && Equals(ViewContext.RouteData.Values["action"], "Index") ? "page" : null)"><i class="bi bi-house-heart" aria-hidden="true"></i><span>@siteText.GetValueOrDefault("NavHome", T("Início"))</span></a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Information" asp-action="Index" aria-current="@(currentController == "Information" ? "location" : null)">@siteText.GetValueOrDefault("NavInformation", T("Informações"))</a>
+                            <a class="nav-link" asp-controller="Information" asp-action="Index" aria-current="@(currentController == "Information" ? "page" : null)"><i class="bi bi-calendar-heart" aria-hidden="true"></i><span>@siteText.GetValueOrDefault("NavInformation", T("Informações"))</span></a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Photos" asp-action="Index" aria-current="@(currentController == "Photos" ? "location" : null)">@siteText.GetValueOrDefault("NavPhotos", T("Enviar fotografias"))</a>
+                            <a class="nav-link" asp-controller="Photos" asp-action="Index" aria-current="@(currentController == "Photos" ? "page" : null)"><i class="bi bi-camera" aria-hidden="true"></i><span>@siteText.GetValueOrDefault("NavPhotos", T("Enviar fotografias"))</span></a>
                         </li>
                         @if (faqSettings.IsEnabled)
                         {
-                            <li class="nav-item"><a class="nav-link" asp-controller="Faq" asp-action="Index" aria-current="@(currentController == "Faq" ? "page" : null)">@faqSettings.NavigationLabel</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Faq" asp-action="Index" aria-current="@(currentController == "Faq" ? "page" : null)"><i class="bi bi-question-circle" aria-hidden="true"></i><span>@faqSettings.NavigationLabel</span></a></li>
                         }
+                        <li class="nav-item site-nav-rsvp">
+                            <a class="nav-link site-nav-cta" asp-controller="Rsvp" asp-action="Index" aria-current="@(currentController == "Rsvp" ? "location" : null)"><i class="bi bi-envelope-heart" aria-hidden="true"></i><span>@siteText.GetValueOrDefault("NavRsvp", T("Confirmar presença"))</span></a>
+                        </li>
                     </ul>
                 </div>
                 <div class="navbar-tools">
                     <partial name="_LanguageSelector" model="CasamentoTatianaDiogo.Services.LanguageNavigation.ReturnUrl(ViewContext, Url)" />
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="@T("Menu principal")">
-                        <span class="navbar-toggler-icon"></span>
+                        <span class="site-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
                     </button>
                 </div>
             </div>
