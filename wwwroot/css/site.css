@@ -64,6 +64,84 @@ body > footer {
     flex-shrink: 0;
 }
 
+.site-footer {
+    padding-block: 1.5rem 1.75rem;
+    color: var(--accent-ink);
+}
+
+.site-footer__divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 24rem;
+    margin: 0 auto 1.1rem;
+    color: var(--primary);
+}
+
+.site-footer__divider::before,
+.site-footer__divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), .28));
+}
+
+.site-footer__divider::after { transform: rotate(180deg); }
+.site-footer__divider svg { flex: 0 0 18px; width: 18px; height: 18px; }
+
+.site-footer__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    min-height: 44px;
+}
+
+.site-footer__signature {
+    grid-column: 2;
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    line-height: 1.6;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+
+.site-footer__admin {
+    display: inline-flex;
+    grid-column: 3;
+    justify-self: end;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-width: 44px;
+    min-height: 44px;
+    padding: .6rem .85rem;
+    border: 1px solid rgba(var(--accent-rgb), .16);
+    border-radius: 999px;
+    color: var(--accent-ink);
+    font-size: .75rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.site-footer__admin svg { width: 18px; height: 18px; flex: 0 0 18px; }
+.site-footer__admin:hover { color: var(--accent-ink); background: var(--surface); border-color: rgba(var(--accent-rgb), .4); }
+.site-footer__admin:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 4px; }
+
+@media (max-width: 767.98px) {
+    .site-footer { padding-block: 1.25rem 1.5rem; }
+    .site-footer__divider { max-width: 15rem; margin-bottom: .85rem; }
+    .site-footer__inner { grid-template-columns: minmax(0, 1fr) auto; gap: 1.25rem; }
+    .site-footer__signature { grid-column: 1; font-size: 1.05rem; text-align: start; }
+    .site-footer__admin { grid-column: 2; width: 44px; padding: 0; }
+    .site-footer__admin-label { display: none; }
+    .site-footer__inner--simple { grid-template-columns: minmax(0, 1fr); }
+    .site-footer__inner--simple .site-footer__signature { text-align: center; }
+}
+
 .error-screen > main {
     display: grid;
 }
